@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scala 40 Digital</title>
+    <meta name="description" content="Gioco di carte Scala 40 digitale - PWA per giocare online o in TV">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="cards/back.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <header class="game-header">
+            <h1>Scala 40 Digital</h1>
+            <div class="game-controls">
+                <button id="new-game-btn" class="btn primary">Nuova Partita</button>
+                <button id="join-game-btn" class="btn secondary">Unisciti</button>
+                <button id="tv-mode-btn" class="btn secondary">Modalità TV</button>
+            </div>
+        </header>
+
+        <main class="game-area">
+            <!-- Game setup screen -->
+            <div id="setup-screen" class="screen active">
+                <div class="setup-options">
+                    <h2>Scegli Modalità</h2>
+                    <div class="mode-selection">
+                        <div class="mode-card" data-mode="online">
+                            <h3>Online</h3>
+                            <p>Gioca con amici da remoto</p>
+                            <span class="player-count">1-4 giocatori</span>
+                        </div>
+                        <div class="mode-card" data-mode="tv">
+                            <h3>Modalità TV</h3>
+                            <p>Gioca insieme fisicamente</p>
+                            <span class="player-count">1-4 giocatori</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game board -->
+            <div id="game-board" class="screen">
+                <div class="game-info">
+                    <div class="players-info">
+                        <div class="player current-player">
+                            <span class="player-name">Tu</span>
+                            <span class="card-count">10 carte</span>
+                        </div>
+                    </div>
+                    <div class="game-status">
+                        <span id="turn-indicator">Il tuo turno</span>
+                    </div>
+                </div>
+
+                <div class="table-area">
+                    <div class="discard-pile">
+                        <div class="card back" id="discard-top"></div>
+                        <span class="pile-label">Scarti</span>
+                    </div>
+                    <div class="melds-area">
+                        <div id="melds-container"></div>
+                    </div>
+                </div>
+
+                <div class="player-hand">
+                    <div id="hand-container"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="draw-btn" class="btn primary">Pesca</button>
+                    <button id="discard-btn" class="btn secondary" disabled>Scarta</button>
+                    <button id="meld-btn" class="btn success">Scala/Combinazione</button>
+                </div>
+            </div>
+
+            <!-- Game over screen -->
+            <div id="game-over-screen" class="screen">
+                <div class="game-results">
+                    <h2>Partita Terminata!</h2>
+                    <div id="final-scores"></div>
+                    <button id="play-again-btn" class="btn primary">Gioca Ancora</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="meld-modal" class="modal">
+        <div class="modal-content">
+            <h3>Crea Scala o Combinazione</h3>
+            <div id="selected-cards"></div>
+            <div class="modal-buttons">
+                <button id="confirm-meld-btn" class="btn success">Conferma</button>
+                <button id="cancel-meld-btn" class="btn secondary">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/multiplayer.js"></script>
+</body>
+</html>
