@@ -9,7 +9,7 @@ class UIManager {
 
     init() {
         this.bindEvents();
-        this.showScreen('setup');
+        this.showScreen('setup-screen');
     }
 
     bindEvents() {
@@ -22,7 +22,7 @@ class UIManager {
         });
 
         // Game control buttons
-        document.getElementById('new-game-btn').addEventListener('click', () => this.showScreen('setup'));
+        document.getElementById('new-game-btn').addEventListener('click', () => this.showScreen('setup-screen'));
         document.getElementById('join-game-btn').addEventListener('click', () => this.showJoinGame());
         document.getElementById('tv-mode-btn').addEventListener('click', () => this.selectMode('tv'));
 
@@ -132,20 +132,18 @@ class UIManager {
         const meldsContainer = document.getElementById('melds-container');
         meldsContainer.innerHTML = '';
 
-        this.game.players.forEach(player => {
-            player.melds.forEach(meld => {
-                const meldEl = document.createElement('div');
-                meldEl.className = 'meld-group';
+        this.game.tableMelds.forEach(meld => {
+            const meldEl = document.createElement('div');
+            meldEl.className = 'meld-group';
 
-                meld.cards.forEach(card => {
-                    const cardEl = document.createElement('div');
-                    cardEl.className = 'card';
-                    cardEl.style.backgroundImage = `url(${card.image})`;
-                    meldEl.appendChild(cardEl);
-                });
-
-                meldsContainer.appendChild(meldEl);
+            meld.cards.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card';
+                cardEl.style.backgroundImage = `url(${card.image})`;
+                meldEl.appendChild(cardEl);
             });
+
+            meldsContainer.appendChild(meldEl);
         });
     }
 
@@ -250,7 +248,7 @@ class UIManager {
         // Reset game
         this.game = new Scala40Game();
         this.selectedCards = [];
-        this.showScreen('setup');
+        this.showScreen('setup-screen');
     }
 }
 
